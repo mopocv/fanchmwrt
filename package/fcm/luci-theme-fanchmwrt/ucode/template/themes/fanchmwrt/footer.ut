@@ -18,7 +18,10 @@
 			</span>
 			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
 		</footer>
-		<script>L.require('menu-fanchmwrt')</script>
+		<script>
+			L.env.resource_version = (L.env.resource_version || '') + '-25.12.7-1';
+			L.require('menu-fanchmwrt');
+		</script>
 		{% endif %}
 	</body>
 </html>

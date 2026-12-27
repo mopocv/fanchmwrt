@@ -1,6 +1,5 @@
-<!-- ByteDance IconPark, source/Safe/protect.svg (Apache-2.0, see LICENSE-IconPark.txt).
-     Adapted for FanchmWrt with monochrome strokes and sidebar line weight. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-	<path d="M6 9.25564L24.0086 4L42 9.25564V20.0337C42 31.3622 34.7502 41.4194 24.0026 45.0005C13.2521 41.4195 6 31.36 6 20.0287V9.25564Z"/>
-	<path d="M15 23L22 30L34 18"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+	<path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6Z"/>
+	<rect x="8" y="10" width="8" height="6" rx="1"/>
+	<path d="M10 10V8a2 2 0 0 1 4 0v2"/>
 </svg>

@@ -1506,8 +1506,8 @@ header {
 	height: 25px;
 	display: inline-block;
 	background-color: currentColor;
-	-webkit-mask: url('icons/account.svg') center / contain no-repeat;
-	mask: url('icons/account.svg') center / contain no-repeat;
+	-webkit-mask: url('icons/account.svg?v=25.12.7-1') center / contain no-repeat;
+	mask: url('icons/account.svg?v=25.12.7-1') center / contain no-repeat;
 	overflow: hidden;
 }
 
@@ -1659,123 +1659,151 @@ header {
 }
 
 /* Advanced menu entries are matched by the first route segment after admin/. */
+.menu-icon-default:before { --menu-icon-image: url('icons/default.svg?v=25.12.7-1'); }
+.menu-icon-containers:before { --menu-icon-image: url('icons/containers.svg?v=25.12.7-1'); }
+.menu-icon-interfaces:before { --menu-icon-image: url('icons/interfaces.svg?v=25.12.7-1'); }
+.menu-icon-routes:before { --menu-icon-image: url('icons/routes.svg?v=25.12.7-1'); }
+.menu-icon-dhcp:before { --menu-icon-image: url('icons/dhcp.svg?v=25.12.7-1'); }
+.menu-icon-dns:before { --menu-icon-image: url('icons/dns.svg?v=25.12.7-1'); }
+.menu-icon-diagnostics:before { --menu-icon-image: url('icons/diagnostics.svg?v=25.12.7-1'); }
+.menu-icon-firewall:before { --menu-icon-image: url('icons/firewall.svg?v=25.12.7-1'); }
+.menu-icon-logs:before { --menu-icon-image: url('icons/logs.svg?v=25.12.7-1'); }
+.menu-icon-processes:before { --menu-icon-image: url('icons/processes.svg?v=25.12.7-1'); }
+.menu-icon-upgrade:before { --menu-icon-image: url('icons/upgrade.svg?v=25.12.7-1'); }
+.menu-icon-reboot:before { --menu-icon-image: url('icons/reboot.svg?v=25.12.7-1'); }
+.menu-icon-submenu:before { --menu-icon-image: url('icons/submenu.svg?v=25.12.7-1'); }
+.menu-icon-lucky:before { --menu-icon-image: url('icons/lucky.svg?v=25.12.7-1'); }
+.menu-icon-terminal:before { --menu-icon-image: url('icons/terminal.svg?v=25.12.7-1'); }
+.menu-icon-upnp:before { --menu-icon-image: url('icons/upnp.svg?v=25.12.7-1'); }
+.menu-icon-switch:before { --menu-icon-image: url('icons/switch.svg?v=25.12.7-1'); }
+.menu-icon-channels:before { --menu-icon-image: url('icons/channels.svg?v=25.12.7-1'); }
+.menu-icon-graphs:before { --menu-icon-image: url('icons/graphs.svg?v=25.12.7-1'); }
+.menu-icon-settings:before { --menu-icon-image: url('icons/settings.svg?v=25.12.7-1'); }
+.menu-icon-startup:before { --menu-icon-image: url('icons/startup.svg?v=25.12.7-1'); }
+.menu-icon-schedule:before { --menu-icon-image: url('icons/schedule.svg?v=25.12.7-1'); }
+.menu-icon-leds:before { --menu-icon-image: url('icons/leds.svg?v=25.12.7-1'); }
+.menu-icon-account:before { --menu-icon-image: url('icons/account.svg?v=25.12.7-1'); }
+.menu-icon-sessions:before { --menu-icon-image: url('icons/sessions.svg?v=25.12.7-1'); }
+.menu-icon-device-records:before { --menu-icon-image: url('icons/device-records.svg?v=25.12.7-1'); }
+.menu-icon-fwx_check:before { --menu-icon-image: url('icons/fwx_check.svg?v=25.12.7-1'); }
+
 .menu-icon-status:before {
-	--menu-icon-image: url('icons/status.svg');
+	--menu-icon-image: url('icons/status.svg?v=25.12.7-1');
 }
 
 .menu-icon-system:before {
-	--menu-icon-image: url('icons/system.svg');
+	--menu-icon-image: url('icons/system.svg?v=25.12.7-1');
 }
 
 .menu-icon-services:before {
-	--menu-icon-image: url('icons/services.svg');
+	--menu-icon-image: url('icons/services.svg?v=25.12.7-1');
 }
 
 .menu-icon-network:before {
-	--menu-icon-image: url('icons/network.svg');
+	--menu-icon-image: url('icons/network.svg?v=25.12.7-1');
 }
 
 .menu-icon-logout:before {
-	--menu-icon-image: url('icons/logout.svg');
+	--menu-icon-image: url('icons/logout.svg?v=25.12.7-1');
 }
 
 .menu-icon-vpn:before {
-	--menu-icon-image: url('icons/vpn.svg');
+	--menu-icon-image: url('icons/vpn.svg?v=25.12.7-1');
 }
 
 .menu-icon-nas:before {
-	--menu-icon-image: url('icons/nas.svg');
+	--menu-icon-image: url('icons/nas.svg?v=25.12.7-1');
 }
 
 .menu-icon-statistics:before {
-	--menu-icon-image: url('icons/statistics.svg');
+	--menu-icon-image: url('icons/statistics.svg?v=25.12.7-1');
 }
 
 .menu-icon-dockerman:before,
 .menu-icon-docker:before {
-	--menu-icon-image: url('icons/docker.svg');
+	--menu-icon-image: url('icons/docker.svg?v=25.12.7-1');
 }
 
 .menu-icon-istore:before,
 .menu-icon-store:before {
-	--menu-icon-image: url('icons/store.svg');
+	--menu-icon-image: url('icons/store.svg?v=25.12.7-1');
 }
 
 .menu-icon-quickstart:before {
-	--menu-icon-image: url('icons/quickstart.svg');
+	--menu-icon-image: url('icons/quickstart.svg?v=25.12.7-1');
 }
 
 .menu-icon-network_guide:before {
-	--menu-icon-image: url('icons/network_guide.svg');
+	--menu-icon-image: url('icons/network_guide.svg?v=25.12.7-1');
 }
 
 .menu-icon-quickwifi:before {
-	--menu-icon-image: url('icons/quickwifi.svg');
+	--menu-icon-image: url('icons/quickwifi.svg?v=25.12.7-1');
 }
 
 .menu-icon-netwizard:before {
-	--menu-icon-image: url('icons/netwizard.svg');
+	--menu-icon-image: url('icons/netwizard.svg?v=25.12.7-1');
 }
 
 /* FanchmWrt menu entries */
 .menu-icon-fwx_ac:before {
-	--menu-icon-image: url('icons/fwx_ac.svg');
+	--menu-icon-image: url('icons/fwx_ac.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_advance:before {
-	--menu-icon-image: url('icons/fwx_advance.svg');
+	--menu-icon-image: url('icons/fwx_advance.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_app_center:before {
-	--menu-icon-image: url('icons/fwx_app_center.svg');
+	--menu-icon-image: url('icons/fwx_app_center.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_cloud_service:before {
-	--menu-icon-image: url('icons/fwx_cloud_service.svg');
+	--menu-icon-image: url('icons/fwx_cloud_service.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_dashboard:before {
-	--menu-icon-image: url('icons/fwx_dashboard.svg');
+	--menu-icon-image: url('icons/fwx_dashboard.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_games:before {
-	--menu-icon-image: url('icons/fwx_games.svg');
+	--menu-icon-image: url('icons/fwx_games.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_harbor_file:before {
-	--menu-icon-image: url('icons/fwx_harbor_file.svg');
+	--menu-icon-image: url('icons/fwx_harbor_file.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_internet_record:before {
-	--menu-icon-image: url('icons/fwx_internet_record.svg');
+	--menu-icon-image: url('icons/fwx_internet_record.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_monitor:before {
-	--menu-icon-image: url('icons/fwx_monitor.svg');
+	--menu-icon-image: url('icons/fwx_monitor.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_network:before {
-	--menu-icon-image: url('icons/fwx_network.svg');
+	--menu-icon-image: url('icons/fwx_network.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_network_service:before {
-	--menu-icon-image: url('icons/fwx_network_service.svg');
+	--menu-icon-image: url('icons/fwx_network_service.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_parental_control:before {
-	--menu-icon-image: url('icons/fwx_parental_control.svg');
+	--menu-icon-image: url('icons/fwx_parental_control.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_tools:before {
-	--menu-icon-image: url('icons/fwx_tools.svg');
+	--menu-icon-image: url('icons/fwx_tools.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_user:before {
-	--menu-icon-image: url('icons/fwx_user.svg');
+	--menu-icon-image: url('icons/fwx_user.svg?v=25.12.7-1');
 }
 
 .menu-icon-fwx_wireless:before {
-	--menu-icon-image: url('icons/fwx_wireless.svg');
+	--menu-icon-image: url('icons/fwx_wireless.svg?v=25.12.7-1');
 }
 
 
@@ -2067,13 +2095,13 @@ header a.menu:after {
 
 .sidebar-nav .nav > li > a:before {
 	content: '';
-	flex: 0 0 20px;
-	width: 20px;
-	height: 20px;
+	flex: 0 0 24px;
+	width: 24px;
+	height: 24px;
 	margin-right: 10px;
 	background-color: currentColor;
-	-webkit-mask: var(--menu-icon-image, url('icons/default.svg')) center / contain no-repeat;
-	mask: var(--menu-icon-image, url('icons/default.svg')) center / contain no-repeat;
+	-webkit-mask: var(--menu-icon-image, url('icons/default.svg?v=25.12.7-1')) center / contain no-repeat;
+	mask: var(--menu-icon-image, url('icons/default.svg?v=25.12.7-1')) center / contain no-repeat;
 }
 
 .sidebar-nav .nav a.menu {
@@ -2123,6 +2151,18 @@ header a.menu:after {
 	font-weight: 400;
 	color: var(--side-muted);
 	border-radius: 7px;
+}
+
+.dropdown-menu > li > a > .sidebar-label::before {
+	content: '';
+	display: inline-block;
+	vertical-align: middle;
+	width: 22px;
+	height: 22px;
+	margin-inline-end: 10px;
+	background: currentColor;
+	-webkit-mask: var(--menu-icon-image, url('icons/submenu.svg?v=25.12.7-1')) center / contain no-repeat;
+	mask: var(--menu-icon-image, url('icons/submenu.svg?v=25.12.7-1')) center / contain no-repeat;
 }
 
 .sidebar-nav .nav .dropdown-menu li.active > a::before {
@@ -2279,11 +2319,11 @@ header a.menu:after {
 
 	.sidebar-size::before {
 		content: '';
-		width: 7px;
-		height: 7px;
-		border: solid currentColor;
-		border-width: 0 0 1.5px 1.5px;
-		transform: rotate(45deg);
+		width: 18px;
+		height: 18px;
+		background: currentColor;
+		-webkit-mask: url('icons/sidebar.svg?v=25.12.7-1') center / contain no-repeat;
+		mask: url('icons/sidebar.svg?v=25.12.7-1') center / contain no-repeat;
 	}
 
 	.sidebar-size:hover {
@@ -2386,7 +2426,7 @@ header a.menu:after {
 	}
 	:root[data-sidebar="compact"] .sidebar-identity,
 	:root[data-sidebar="compact"] .sidebar-modes { display: none; }
-	:root[data-sidebar="compact"] .sidebar-size::before { transform: rotate(225deg); }
+	:root[data-sidebar="compact"] .sidebar-size::before { transform: scaleX(-1); }
 	:root[data-sidebar="compact"] .sidebar-mode {
 		align-self: center;
 		margin: 0 0 6px;
@@ -3055,7 +3095,13 @@ body.modal-overlay-active #modal_overlay {
 .cbi-dropdown[open] > ul.dropdown > li .hide-open { display: none; }
 .cbi-dropdown[open] > ul.dropdown > li .hide-close { display: block; display: initial; }
 
+.cbi-dropdown[open] > ul.dropdown[popover] {
+	color: var(--text-color-high);
+}
+
 .cbi-dropdown[open] > ul.dropdown > li {
+	white-space: normal;
+	overflow-wrap: anywhere;
 	border-bottom: 1px solid var(--border-color-low);
 }
 
@@ -4225,10 +4271,10 @@ div.cbi-value var.cbi-tooltip-container,
 		box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent);
 	}
 
-	.dash .top-stats .icon-sphere { --stat-icon-url: url('icons/network.svg'); }
-	.dash .top-stats .icon-application { --stat-icon-url: url('icons/services.svg'); }
-	.dash .top-stats .icon-connect { --stat-icon-url: url('icons/chart-line.svg'); }
-	.dash .top-stats .icon-flow { --stat-icon-url: url('icons/statistics.svg'); }
+	.dash .top-stats .icon-sphere { --stat-icon-url: url('icons/network.svg?v=25.12.7-1'); }
+	.dash .top-stats .icon-application { --stat-icon-url: url('icons/services.svg?v=25.12.7-1'); }
+	.dash .top-stats .icon-connect { --stat-icon-url: url('icons/chart-line.svg?v=25.12.7-1'); }
+	.dash .top-stats .icon-flow { --stat-icon-url: url('icons/statistics.svg?v=25.12.7-1'); }
 	.dash .top-stats .mini:nth-child(2) { --stat-icon-color: var(--primary-color-high); }
 	.dash .top-stats .mini:nth-child(3) { --stat-icon-color: #805acb; }
 	.dash .top-stats .mini:nth-child(4) { --stat-icon-color: #087f96; }

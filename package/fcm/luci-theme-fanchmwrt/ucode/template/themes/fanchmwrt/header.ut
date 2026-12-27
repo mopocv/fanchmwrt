@@ -36,12 +36,17 @@
 		<script>
 		// Set the sidebar width before the first paint, independently of mobile routing.
 		try {
-			const width = window.localStorage.getItem('fanchmwrt-sidebar');
+			let width = window.localStorage.getItem('fanchmwrt-sidebar');
+			const previous = window.localStorage.getItem('luci-sidebar-collapsed');
+			if (!width && previous !== null) {
+				width = previous === 'true' ? 'compact' : 'expanded';
+				window.localStorage.setItem('fanchmwrt-sidebar', width);
+			}
 			if (width === 'compact' || width === 'expanded') document.documentElement.dataset.sidebar = width;
 		} catch (_) {}
 		</script>
 		{% endif %}
-		<link id="fw-theme-css" rel="stylesheet" href="{{ media }}/cascade.css">
+		<link id="fw-theme-css" rel="stylesheet" href="{{ media }}/cascade.css?v=25.12.7-1">
 		<link id="fw-compact-css" rel="stylesheet" media="screen and (width < 768px)" href="{{ media }}/mobile.css" />
 		{% endif %}
 		{% if (!blank_page): %}

@@ -3,6 +3,110 @@
 'require ui';
 
 return baseclass.extend({
+	menuIcons: {
+		'status': 'status',
+		'system': 'system',
+		'network': 'fwx_network',
+		'services': 'services',
+		'vpn': 'vpn',
+		'nas': 'nas',
+		'statistics': 'fwx_monitor',
+		'containers': 'containers',
+		'docker': 'containers',
+		'dockerman': 'containers',
+		'vpnserver': 'vpn',
+		'bandwidth': 'fwx_monitor',
+		'logout': 'logout',
+		'overview': 'fwx_dashboard',
+		'interfaces': 'interfaces',
+		'wireless': 'fwx_wireless',
+		'routes': 'routes',
+		'routing': 'routes',
+		'dhcp': 'dhcp',
+		'dns': 'dns',
+		'network_diag': 'diagnostics',
+		'diagnostics': 'diagnostics',
+		'firewall': 'firewall',
+		'logs': 'logs',
+		'syslog': 'logs',
+		'dmesg': 'logs',
+		'processes': 'processes',
+		'realtime': 'fwx_monitor',
+		'admin': 'fwx_user',
+		'software': 'fwx_app_center',
+		'packages': 'fwx_app_center',
+		'startup': 'processes',
+		'crontab': 'dhcp',
+		'mounts': 'nas',
+		'flash': 'upgrade',
+		'reboot': 'reboot',
+		'leds': 'status',
+		'backup': 'nas',
+		'nikki': 'vpn',
+		'openclash': 'vpn',
+		'passwall': 'vpn',
+		'passwall2': 'vpn',
+		'package-manager': 'fwx_app_center',
+		'lucky': 'lucky',
+		'ttyd': 'terminal',
+		'upnp': 'upnp',
+		'switch': 'switch',
+		'routesj': 'routes',
+		'iptables': 'firewall',
+		'nftables': 'firewall',
+		'channel_analysis': 'channels',
+		'graphs': 'graphs',
+		'collectd': 'settings',
+		'fwx_network': 'fwx_network',
+		'fwx_network_service': 'fwx_network_service',
+		'fwx_wireless': 'fwx_wireless',
+		'fwx_parental_control': 'fwx_parental_control',
+		'fwx_advance': 'fwx_advance',
+		'fwx_dashboard': 'fwx_dashboard',
+		'fwx_internet_record': 'fwx_internet_record',
+		'fwx_user': 'fwx_user',
+		'fwx_monitor': 'fwx_monitor',
+		'fwx_app_center': 'fwx_app_center',
+		'fwx_tools': 'fwx_tools',
+		'fwx_games': 'fwx_games',
+		'fwx_cloud_service': 'fwx_cloud_service',
+		'fwx_ac': 'fwx_ac',
+		'fwx_harbor_file': 'fwx_harbor_file'
+	},
+	// Some LuCI child names also occur as top-level categories.
+	menuPathIcons: {
+		'admin/network/network': 'interfaces',
+		'admin/system/admin': 'account',
+		'admin/system/startup': 'startup',
+		'admin/system/crontab': 'schedule',
+		'admin/system/leds': 'leds',
+		'admin/system/system': 'settings',
+		'admin/fwx_network/work_mode': 'settings',
+		'admin/fwx_network/lan': 'interfaces',
+		'admin/fwx_network/wan': 'dns',
+		'admin/fwx_monitor/session_stat': 'sessions',
+		'admin/fwx_monitor/user_record': 'device-records',
+		'admin/fwx_monitor/traffic_stat': 'graphs',
+		'admin/fwx_wireless/radio': 'fwx_wireless',
+		'admin/fwx_wireless/interface': 'interfaces',
+		'admin/fwx_parental_control/appfilter': 'fwx_app_center',
+		'admin/fwx_parental_control/macfilter': 'fwx_parental_control',
+		'admin/fwx_parental_control/mac_blacklist': 'firewall',
+		'admin/fwx_advance/dashboard_setting': 'fwx_dashboard',
+		'admin/fwx_advance/fwx_feature': 'processes',
+		'admin/fwx_advance/system': 'settings',
+		'admin/fwx_internet_record/base_setting': 'settings',
+		'admin/fwx_internet_record/record_whitelist': 'fwx_check',
+		'admin/fwx_user/list': 'fwx_user',
+		'admin/fwx_user/detail': 'account'
+	},
+	getMenuIcon(path, name, level) {
+		const mapped = this.menuPathIcons[path] || this.menuIcons[name];
+		if (typeof mapped === 'string') return mapped;
+		if (level) return 'submenu';
+		return /^[a-z0-9_-]+$/i.test(name) ? name.toLowerCase() : 'default';
+	},
+
 	__init__() {
 		ui.menu.load().then(L.bind(this.render, this));
 	},
@@ -11,6 +115,7 @@ return baseclass.extend({
 		if (!document.documentElement.classList.contains('in-frame')) {
 			this.renderDesktop(tree);
 		}
+		this.setup_dropdowns();
 		this.renderPageTabs(tree);
 	},
 
@@ -231,6 +336,69 @@ return baseclass.extend({
 		}
 	},
 
+	// Keep lists in their widget DOM so LuCI selection and keyboard handlers still work.
+	// The browser top layer escapes overflow clipping in tables, cards and modals.
+	setup_dropdowns() {
+		const active = new Map();
+		const place = (widget, list) => {
+			const rect = widget.getBoundingClientRect();
+			const width = document.documentElement.clientWidth;
+			const height = window.innerHeight;
+			const below = height - rect.bottom - 8;
+			const above = rect.top - 8;
+			// Popovers resolve percentage widths against the viewport. Anchor the
+			// width to the control, never to the list's previous scrollWidth.
+			const listWidth = Math.min(rect.width, width - 16);
+			Object.assign(list.style, {
+				position: 'fixed', margin: '0', right: 'auto',
+				left: Math.max(8, Math.min(rect.left, width - listWidth - 8)) + 'px',
+				width: listWidth + 'px', minWidth: '0', maxWidth: width - 16 + 'px'
+			});
+			const down = below >= Math.min(320, list.scrollHeight) || below >= above;
+			Object.assign(list.style, {
+				top: down ? rect.bottom + 'px' : 'auto',
+				bottom: down ? 'auto' : height - rect.top + 'px',
+				maxHeight: Math.max(0, Math.min(320, down ? below : above)) + 'px'
+			});
+		};
+		new MutationObserver((records) => {
+			for (const record of records) {
+				const widget = record.target;
+				if (!widget.matches('.cbi-dropdown')) continue;
+				if (widget.hasAttribute('open')) {
+					if (active.has(widget)) continue;
+					const list = widget.querySelector('ul.dropdown');
+					if (!list) continue;
+					active.set(widget, [list, list.style.cssText]);
+					place(widget, list);
+					if (typeof list.showPopover === 'function') {
+						list.setAttribute('popover', 'manual');
+						list.showPopover();
+					}
+					// Run after LuCI's own animation-frame positioning.
+					requestAnimationFrame(() => {
+						if (widget.hasAttribute('open')) place(widget, list);
+					});
+				} else if (active.has(widget)) {
+					const [list, style] = active.get(widget);
+					if (list.hasAttribute('popover')) {
+						list.hidePopover();
+						list.removeAttribute('popover');
+					}
+					list.style.cssText = style;
+					list.style.top = list.style.bottom = list.style.maxHeight = '';
+					active.delete(widget);
+				}
+			}
+		}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
+		document.addEventListener('scroll', (event) => {
+			active.forEach(([list], widget) => {
+				if (widget.isConnected && !list.contains(event.target)) place(widget, list);
+			});
+		}, true);
+		window.addEventListener('resize', () => active.forEach(([list], widget) => place(widget, list)));
+	},
+
 	setupSidebar() {
 		const root = document.documentElement;
 		const menu = document.getElementById('topmenu');
@@ -284,7 +452,7 @@ return baseclass.extend({
 			this.compact = desktop.matches && (preference ? preference === 'compact' : narrow.matches);
 			root.dataset.sidebar = this.compact ? 'compact' : 'expanded';
 			const title = this.compact
-				? (zh ? '展开菜单' : _('Expand menu')) : (zh ? '精简菜单' : _('Collapse menu'));
+				? (zh ? '展开导航栏' : _('Expand menu')) : (zh ? '收起导航栏' : _('Collapse menu'));
 			toggle.title = title;
 			toggle.setAttribute('aria-label', title);
 			toggle.setAttribute('aria-expanded', String(!this.compact));
@@ -583,12 +751,13 @@ return baseclass.extend({
 				if (has_submenu) classes.push('open');
 			}
 			const title = _(child.title);
-			// Only CSS maps route names to local SVGs. Unmapped routes use the default mask.
-			const icon = level === 0 && /^[a-z0-9_-]+$/i.test(child.name) ? child.name.toLowerCase() : 'default';
+			const icon = this.getMenuIcon(url + '/' + child.name, child.name, level);
+			const label = this.menuLabel(title);
+			if (level) label.classList.add('menu-icon-' + icon);
 			const link = E('a', {
 				'class': (has_submenu ? 'menu ' : '') + (level === 0 ? 'menu-icon-' + icon : ''),
 				'href': has_submenu ? '#' : L.url(url, child.name)
-			}, [this.menuLabel(title)]);
+			}, [label]);
 			const li = E('li', { 'class': classes.join(' ') }, has_submenu ? [link, submenu] : [link]);
 			if (!level) {
 				li.dataset.menu = child.name;
